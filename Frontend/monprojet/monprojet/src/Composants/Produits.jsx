@@ -1,19 +1,31 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo, useContext , memo } from "react";
 import { Navigate, useOutletContext, useSearchParams } from "react-router";
-import styles from "./Inscription.module.css";
+import { UtilisateurContext } from "./Layout";
+// memo : une carte ne se re-rend que si SON produit change
+const CarteProduit = memo(function CarteProduit({ produit, onAjouter }) {
+  return (
+    <div className="carte-produit">
+      <div className="carte-image"></div>
+      <h3>{produit.nom}</h3>
+      <p className="carte-prix">{produit.prix} €</p>
+      <button type="button" onClick={() => onAjouter(produit)}>
+        Ajouter au panier
+      </button>
+    </div>
+  );
+});
 
 function Produits() {
   const [produits, setProduits] = useState([]);
-  const [formulaire, setFormulaire] = useState({ nom: "", prix: "", categorie: "" });
-  const [message, setMessage] = useState("");
   const [searchParams] = useSearchParams();
   const categorie = searchParams.get("categorie") ?? "";
 
   const contexte = useOutletContext();
   const recherche = contexte?.recherche ?? "";
-  const utilisateur = contexte?.utilisateur;
-
-  const chargerProduits = () => {
+  const ajouterAuPanier = contexte?.ajouterAuPanier;
+  const utilisateur = useContext(UtilisateurContext);
+  // useCallback : fonction stable, utilisable proprement dans les dépendances du useEffect
+  const chargerProduits = useCallback(() => {
     const url = categorie
       ? `/api/produits?categorie=${encodeURIComponent(categorie)}`
       : "/api/produits";
@@ -22,7 +34,7 @@ function Produits() {
       .then((res) => res.json())
       .then((data) => setProduits(Array.isArray(data) ? data : []))
       .catch((err) => console.error("Erreur API :", err));
-  };
+  }, [categorie]);
 
   useEffect(() => {
     if (!utilisateur) {
@@ -30,54 +42,26 @@ function Produits() {
       return;
     }
     chargerProduits();
-  }, [utilisateur, categorie]);
+  }, [utilisateur, chargerProduits]);
 
-  const handleChange = (e) => {
-    setFormulaire({ ...formulaire, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const res = await fetch("/api/produits", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formulaire),
-    });
-    const data = await res.json();
-
-    if (!res.ok) {
-      setMessage(data.erreur);
-      return;
-    }
-
-    setMessage("Produit ajouté !");
-    setFormulaire({ nom: "", prix: "", categorie: "" });
-    chargerProduits();
-  };
+  // useMemo : le filtrage n'est refait que si la liste ou la recherche change
+  // (avant le return conditionnel : un hook ne se place jamais après un return)
+  const produitsFiltres = useMemo(() => {
+    const terme = recherche.toLowerCase();
+    return produits.filter((p) => p.nom.toLowerCase().includes(terme));
+  }, [produits, recherche]);
 
   if (!utilisateur) {
     return <Navigate to="/connexion" replace />;
   }
 
-  const produitsFiltres = produits.filter((p) =>
-    p.nom.toLowerCase().includes(recherche.toLowerCase())
-  );
-
   return (
     <div>
-
-      
-
       {produitsFiltres.length === 0 && <p>Aucun produit trouvé.</p>}
 
       <div className="grille-produits">
         {produitsFiltres.map((p) => (
-          <div key={p.id} className="carte-produit">
-            <div className="carte-image"></div>
-            <h3>{p.nom}</h3>
-            <p className="carte-prix">{p.prix} €</p>
-          </div>
+          <CarteProduit key={p.id} produit={p} onAjouter={ajouterAuPanier} />
         ))}
       </div>
     </div>

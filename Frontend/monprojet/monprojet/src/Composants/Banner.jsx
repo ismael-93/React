@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { NavLink } from "react-router";
 import styles from "./Banner.module.css";
 
@@ -35,4 +36,4 @@ function Banner({ recherche, setRecherche, utilisateur, deconnexion }) {
   );
 }
 
-export default Banner;
+export default memo(Banner);

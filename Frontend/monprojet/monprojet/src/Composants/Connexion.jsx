@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState , useEffect , useRef } from "react";
 import { useNavigate, useOutletContext } from "react-router";
 import styles from "./Connexion.module.css";
 
@@ -7,7 +7,11 @@ function Connexion() {
   const [message, setMessage] = useState("");
   const { setUtilisateur } = useOutletContext();
   const navigate = useNavigate();
+  const emailRef = useRef(null);
 
+useEffect(() => {
+  emailRef.current?.focus();
+}, []);
   const handleChange = (e) => {
     setFormulaire({ ...formulaire, [e.target.name]: e.target.value });
   };
@@ -46,6 +50,7 @@ function Connexion() {
         <div className={styles.champ}>
           <label htmlFor="email">Email :</label>
           <input
+            ref={emailRef}
             type="email"
             id="email"
             name="email"

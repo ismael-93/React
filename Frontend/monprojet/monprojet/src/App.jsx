@@ -5,7 +5,8 @@ import Connexion from "./Composants/Connexion";
 import Inscription from "./Composants/Inscription";
 import AjoutProduit from "./Composants/ajout_produit";
 import Accueil from "./Composants/Accueil";
-
+import Compteur from "./Composants/Compteur";
+import Parent from "./ContextFin/Parent";
 
 function Contact() {
   return <h2>Contact</h2>;
@@ -25,6 +26,8 @@ function App() {
         <Route path="connexion" element={<Connexion />} />
         <Route path="ajout-produit" element={<AjoutProduit />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="compteur" element={<Compteur />} />
+        <Route path="exercice-contexte" element={<Parent />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

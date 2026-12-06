@@ -6,12 +6,11 @@ import Parent from "./ContextFin/Parent.jsx";
 import { StrictMode } from "react";
 import App from "./App.jsx";
 
-
 createRoot(document.getElementById("root")).render(
-    <StrictMode>
+  <StrictMode>
     <BrowserRouter>
-    <App /> 
-    <Parent/> 
+      <App />
+      <Parent />
     </BrowserRouter>
-    </StrictMode>
+  </StrictMode>
 );

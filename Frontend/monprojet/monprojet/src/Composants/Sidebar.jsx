@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "react-router";
 import styles from "./Sidebar.module.css";
 
@@ -15,4 +16,4 @@ function Sidebar() {
   );
 }
 
-export default Sidebar;
+export default memo(Sidebar);

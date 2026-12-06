@@ -1,11 +1,43 @@
-
-.rightColumn {
-  height: 100%;
-  box-sizing: border-box;
-  padding: 16px;
-  background: #eef1f5;
+.lignes {
+  list-style: none;
+  margin-top: 12px;
 }
 
-.rightColumn p {
-  margin-top: 8px;
+.ligne {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.quantite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantite button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.total {
+  font-weight: 700;
+  color: var(--bleu);
+}
+
+.vider {
+  margin-top: 12px;
+  padding: 8px;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  background: #dc2626;
+  color: #fff;
+  cursor: pointer;
 }

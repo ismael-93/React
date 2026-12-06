@@ -55,3 +55,18 @@
   color: var(--bleu);
   font-weight: 700;
 }
+
+.carte-produit button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: var(--bleu);
+  color: #fff;
+  cursor: pointer;
+}
+
+.carte-produit button:hover {
+  background: var(--bleu-clair);
+}
